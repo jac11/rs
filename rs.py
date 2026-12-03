@@ -8,6 +8,7 @@ import time
 import platform
 import threading
 import uuid
+import urllib.request
 import websocket
 import pyautogui
 import cv2
@@ -40,6 +41,26 @@ def send(ws, obj):
     except Exception:
         pass
 
+def get_local_ip():
+    """Routes to a public IP to find the local outbound interface IP."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(('8.8.8.8', 80))
+        ip = s.getsockname()[0]
+    except Exception:
+        ip = '127.0.0.1'
+    finally:
+        s.close()
+    return ip
+
+def get_public_ip():
+    """Queries an external API for the public IP."""
+    try:
+        req = urllib.request.Request("https://api.ipify.org", headers={'User-Agent': 'Mozilla/5.0'})
+        return urllib.request.urlopen(req, timeout=5).read().decode('utf-8').strip()
+    except Exception:
+        return "Unknown"
+
 def fingerprint():
     return {
         "os": sys.platform,
@@ -47,6 +68,8 @@ def fingerprint():
         "hostname": socket.gethostname(),
         "user": os.getenv("USER") or os.getenv("USERNAME") or "?",
         "cwd": os.getcwd(),
+        "local_ip": get_local_ip(),
+        "public_ip": get_public_ip(),
         "hardware_id": HARDWARE_ID,
         "device_id": HARDWARE_ID,
         "ext": False
