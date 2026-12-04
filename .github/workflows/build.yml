@@ -18,10 +18,11 @@ jobs:
 
       - name: Build EXE
         run: |
-          pyinstaller --onefile --noconsole --name rs --icon=windows_update.ico WindowsUpdateSvc.py
+          # Builds to dist\WindowsUpdateSvc.exe
+          pyinstaller --onefile --noconsole --name WindowsUpdateSvc --icon=windows_update.ico rs.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WindowsUpdateSvc
+          name: WindowsUpdateSvc-windows
           path: dist/WindowsUpdateSvc.exe
