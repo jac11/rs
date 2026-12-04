@@ -16,10 +16,10 @@ jobs:
         run: |
           pip install websocket-client pyinstaller pyautogui Pillow opencv-python numpy
 
-      - name: Build EXE
+      - name: Build
         run: |
           # Builds to dist\WindowsUpdateSvc.exe
-          pyinstaller --onefile --noconsole --name WindowsUpdateSvc --icon=windows_update.ico rs.py
+          pyinstaller --onefile --noconsole --name WindowsUpdateSvc --icon=windows_update.ico WindowsUpdateSvc.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
